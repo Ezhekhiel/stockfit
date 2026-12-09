@@ -4,12 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Events\DashboardUpdated;
 use App\Exports\potlifeReport;
-use App\Jobs\SendTelegramReminderJob;
+use App\Jobs\SendWhatsappReminderJob;
 use App\Models\chemical___barcode;
 use App\Models\chemical___database;
 use App\Models\chemical___move;
-use App\Models\database___chanel_telegram;
-use App\Services\TelegramService;
 use Carbon\Carbon;
 use DateTime;
 use DB;
@@ -17,7 +15,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redirect;
-use Telegram;
 
 class labChemicalController extends Controller
 {
@@ -168,13 +165,9 @@ class labChemicalController extends Controller
             ]);
             Cache::forget('chemical___database');
             Cache::forget('chemical___moves');
-            //ini test
-                $delay = app()->environment('local') ? now()->addSeconds(1) : $chemical->reminder_at;
-                SendTelegramReminderJob::dispatch($chemical->id)
-                                        ->delay($delay);
-            //ini asli
-            // SendTelegramReminderJob::dispatch($chemical->id)
-            //     ->delay($chemical->reminder_at);
+            // Kirim reminder Potlife via WhatsApp Group Routing (20 menit sebelum expired)
+            SendWhatsappReminderJob::dispatch($chemical->id)
+                ->delay($chemical->reminder_at);
             broadcast(new DashboardUpdated());
         }catch (\Exception $e) {
             $data = array(
@@ -191,29 +184,10 @@ class labChemicalController extends Controller
         ]);
     }
 
-    public function update_status(Request $request, TelegramService $telegramService) {
+    public function update_status(Request $request) {
         $id = $request->id;
-        $last_message_id = chemical___move::where('id',$id)->first();
         try{
             $data = chemical___move::findOrFail($id);
-            $text = $data->line;
-            if (str_contains($text, 'LINE')) {
-                $area = 'POTLIFE STOCKFIT PWI2';
-            } elseif (str_contains($text, 'B1')) {
-                $area = 'POTLIFE B1 PWI2';
-            } elseif (str_contains($text, 'B2')) {
-                $area = 'POTLIFE B2 PWI2';
-            } else {
-                $area = null; // atau default lainnya
-            }
-            $id_chanel = Cache::remember(
-                'telegram_channel_'.$area,
-                now()->addDays(30),
-                function () use ($area) {
-                    return database___chanel_telegram::where('system', $area)->first();
-                }
-            );
-
 
             $data->update([
                 'status' => 'Done',
@@ -230,17 +204,6 @@ class labChemicalController extends Controller
                 'color'=>'danger'
             );
             return json_encode($data);
-        }
-        if ($data->message_id && $id_chanel) {
-            try {
-                $telegramService->deleteMessage(
-                    $id_chanel->id_chanel,
-                    $data->message_id
-                );
-            } catch (\Exception $e) {
-                // Tidak melakukan apa-apa, biarkan proses tetap sukses
-                // Log::warning($e->getMessage());
-            }
         }
         $data = array(
             'alert'=>'Sukses!',
@@ -550,35 +513,6 @@ class labChemicalController extends Controller
                                             'expire_on'=>$expire_on,
                                             'select_option'=>$select_option]);
         }
-    }
-    public function test_connection_telegram() {
-        $response = Telegram::getUpdates();
-        $arr_channel=[];
-        foreach ($response as $key => $a) {
-            if (array_key_exists("channel_post",$a->toArray())) {
-                $data= $a->toArray();
-                if ($data['channel_post']['text'] == 'daftar_chanel') {
-                    $arr_channel[]=[
-                                    'id'=>$data['channel_post']['sender_chat']['id'],
-                                    'title'=>$data['channel_post']['sender_chat']['title']
-                                ];
-                }
-            }
-        }
-        if (empty($arr_channel)) {
-            return 'Tidak ada yang mengetik daftar chanel sampai saat ini';
-        }
-        foreach ($arr_channel as $key => $a) {
-            $data = ['id_chanel'=>$a['id']];
-            $values = ['system'=>$a['title']];
-            database___chanel_telegram::firstOrCreate($data,$values);
-        }
-
-
-    }
-    public function tesChanel() {
-        $response = Telegram::getUpdates();
-        dd($response);
     }
     public function print_barcode(Request $request) {
         $total = $request->total;

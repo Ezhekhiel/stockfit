@@ -45,4 +45,13 @@ class User extends Authenticatable
     public function hasPermission($permission) {
         return $this->role->permissions()->where('name', $permission)->first() ?: false;
     }
+
+    /**
+     * Master user yang berhak mendaftarkan user baru.
+     */
+    public function isMaster(): bool
+    {
+        return (string) $this->nik === '187225'
+            || strtolower((string) $this->email) === 'irfanabdulhakk95@gmail.com';
+    }
 }

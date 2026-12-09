@@ -1,4 +1,4 @@
-@extends('layouts.index')
+@extends('layouts.main')
 
 @section('content')
 <br>
@@ -6,7 +6,7 @@
     <div class="row justify-content-center">
         <section class="col-lg-12 connectedSortable">
             <div class="card">
-                <div class="card-header bg-light">
+                <div class="card-header">
                     <div class="text-center">
                         <p class="h4 mb-3 fw-bold">STOCKFIT SETTING LINE</p>
                         <footer class="blockquote-footer">STOCKFIT SETTING LINE</footer>
@@ -17,13 +17,13 @@
                         <div class="card-body">
                             <ul class="nav nav-tabs" id="myTab" role="tablist">
                                 <li class="nav-item">
-                                    <a class="nav-link" id="input-tab" data-toggle="tab" href="#input" role="tab" aria-controls="input" aria-selected="false">SETTING</a>
+                                    <a class="nav-link" id="input-tab" data-bs-toggle="tab" href="#input" role="tab" aria-controls="input" aria-selected="false">SETTING</a>
                                 </li>
                                 <li class="nav-item mr-auto">
-                                    <a class="nav-link" id="output-tab" data-toggle="tab" href="#output" role="tab" aria-controls="output" aria-selected="false">TRANSFER</a>
+                                    <a class="nav-link" id="output-tab" data-bs-toggle="tab" href="#output" role="tab" aria-controls="output" aria-selected="false">TRANSFER</a>
                                 </li>
                                 <li class="nav-item mr-4">
-                                    <a class="nav-link" id="export-tab" data-toggle="tab" href="#export" role="tab" aria-controls="export" aria-selected="false">Export</a>
+                                    <a class="nav-link" id="export-tab" data-bs-toggle="tab" href="#export" role="tab" aria-controls="export" aria-selected="false">Export</a>
                                 </li>
                             </ul>
                         </div>
@@ -36,7 +36,7 @@
                                                 <li>{{ $error }}</li>
                                             @endforeach
                                         </ul>
-                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <button type="button" class="close" data-bs-dismiss="alert" aria-label="Close">
                                             <span aria-hidden="true">&times;</span>
                                         </button>
                                     </div>
@@ -175,7 +175,7 @@
                                             <div class="card-body">
                                                 <div class="card-body" style="font-size: 80%">
                                                     <div class="" id="alert-input-tablet" style="display:none">
-                                                        <button type="button" class="close" data-dismiss="alert">x</button>
+                                                        <button type="button" class="close" data-bs-dismiss="alert">x</button>
                                                         <p id="text-alert-input-tablets"></p>
                                                     </div>
                                                     <form method="POST" action="#" id="form_input" enctype="multipart/form-data">
@@ -692,7 +692,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Modal Update</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -816,7 +816,7 @@
                     </div> --}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 <button type="submit" class="btn btn-primary">Simpan</button>
             </form>
             </div>

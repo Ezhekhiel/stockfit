@@ -1,7 +1,5 @@
-<script src="{{ asset('dist/js/jquery-3.3.1.min.js') }}"></script>
-<script src="{{ asset('dist/js/Chart.js') }}"></script>
 <script>
-    $(document).ready(function(){
+    document.addEventListener('DOMContentLoaded', function(){
         var when = 'now';
         var shift = '';
         main(when,shift);

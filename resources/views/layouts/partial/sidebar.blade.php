@@ -1,16 +1,15 @@
 <!--begin::Sidebar-->
-<aside class="app-sidebar bg-body-secondary shadow" id="display_sidebar" data-bs-theme="dark"
-    style="background-color: #343A40;">
+<aside class="app-sidebar iot-dark-sidebar shadow" id="display_sidebar" data-bs-theme="dark">
     <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
         <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
+        <a href="{{ route('index') }}" class="brand-link">
             <!--begin::Brand Image-->
-            <img src="{{ asset('assets/img/AdminLTELogo v1.png') }}" alt="AdminLTE Logo"
-                class="brand-image opacity-75 shadow" />
+            <img src="{{ asset('assets/img/Logo PWI.png') }}" alt="PWI Logo"
+                class="brand-image rounded-circle bg-white p-1 shadow-sm" />
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">PT. PWI 2</span>
+            <span class="brand-text fw-semibold">PT. PWI 2</span>
             <!--end::Brand Text-->
         </a>
         <!--end::Brand Link-->
@@ -93,6 +92,22 @@
                         </li>
                     </ul>
                 </li>
+                @auth
+                    @if (Auth::user()->isMaster())
+                        <li class="nav-item">
+                            <a href="{{ route('whatsapp.index') }}" class="nav-link">
+                                <i class="nav-icon bi bi-whatsapp"></i>
+                                <p>WhatsApp Groups</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('register') }}" class="nav-link">
+                                <i class="nav-icon bi bi-person-plus-fill"></i>
+                                <p>Register User</p>
+                            </a>
+                        </li>
+                    @endif
+                @endauth
             </ul>
         </nav>
     </div>

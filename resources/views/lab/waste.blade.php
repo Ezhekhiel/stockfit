@@ -15,7 +15,7 @@
                     </div>
                 @endif
 
-                <div class="card bg-dark text-white">
+                <div class="card">
                     <div class="card-header">
                         <div class="text-center">
                             <p class="h4 mb-3 fw-bold">CHEMICAL</p>

@@ -1,4 +1,4 @@
-@extends('layouts.index')
+@extends('layouts.main')
 
 @section('content')
 <br>
@@ -6,10 +6,10 @@
     <div class="row justify-content-center">
         <section class="col-lg-12 connectedSortable">
             <div class="card">
-                <div class="card-header bg-light">
+                <div class="card-header">
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active" id="setTarget-tab" data-toggle="tab" href="#setTarget" role="tab" aria-controls="setTarget" aria-selected="false">SET TARGET</a>
+                            <a class="nav-link active" id="setTarget-tab" data-bs-toggle="tab" href="#setTarget" role="tab" aria-controls="setTarget" aria-selected="false">SET TARGET</a>
                         </li>
                     </ul>
                 </div>
@@ -120,7 +120,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="modal_title_dc"></h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
