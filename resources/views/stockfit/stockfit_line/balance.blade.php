@@ -1,4 +1,4 @@
-@extends('layouts.index')
+@extends('layouts.main')
 
 @section('content')
 <br>
@@ -6,7 +6,7 @@
     <div class="row justify-content-center">
         <section class="col-lg-12 connectedSortable">
             <div class="card">
-                <div class="card-header bg-light">
+                <div class="card-header">
                     <div class="text-center">
                         <p class="h4 mb-3 fw-bold mt-3">DAILY BALANCE STOCKFIT LINE</p>
                         <footer class="blockquote-footer">Buymonth : {{ date('m') }}-{{ date('m',strtotime('+2 month')) }}'{{ date('y') }}</footer>

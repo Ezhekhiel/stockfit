@@ -3,24 +3,16 @@
 use App\Events\DashboardUpdated;
 use App\Http\Controllers\ChemicalWasteController;
 use App\Http\Controllers\labChemicalController;
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\padPressController;
-use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\registerPengawasController;
 use App\Http\Controllers\settingTargetController;
 use App\Http\Controllers\stfBalanceController;
-use App\Http\Controllers\stfOutputController;
 use App\Http\Controllers\stfOutputControllerErp;
 use App\Http\Controllers\stfSettingLine;
 use App\Http\Controllers\stfSettingLineDashboardController;
-use App\Http\Controllers\toolingManageController;
 use App\Http\Controllers\VisualController;
-use App\Models\WhatsappSchedule;
-use App\Services\ReportService;
-use App\Services\WhatsappScheduleService;
-use App\Services\WhatsappService;
+use App\Http\Controllers\WhatsappController;
 use Illuminate\Support\Facades\Route;
-use Spatie\Browsershot\Browsershot;
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,6 +26,22 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // WhatsApp Group Management & Routing (Hanya Master)
+    Route::middleware('master')->group(function () {
+        Route::get('/whatsapp/management', [WhatsappController::class, 'index'])->name('whatsapp.index');
+        Route::get('/whatsapp/sync', [WhatsappController::class, 'syncGroups'])->name('whatsapp.sync');
+        Route::get('/whatsapp/gateway/status', [WhatsappController::class, 'gatewayStatus'])->name('whatsapp.gateway.status');
+        Route::get('/whatsapp/gateway/groups', [WhatsappController::class, 'fetchGatewayGroups'])->name('whatsapp.gateway.groups');
+        Route::post('/whatsapp/groups', [WhatsappController::class, 'storeGroup'])->name('whatsapp.groups.store');
+        Route::put('/whatsapp/groups/{id}', [WhatsappController::class, 'updateGroup'])->name('whatsapp.groups.update');
+        Route::delete('/whatsapp/groups/{id}', [WhatsappController::class, 'destroyGroup'])->name('whatsapp.groups.destroy');
+        Route::post('/whatsapp/groups/{id}/default', [WhatsappController::class, 'setDefaultGroup'])->name('whatsapp.groups.default');
+        Route::post('/whatsapp/groups/{id}/test', [WhatsappController::class, 'testSendGroup'])->name('whatsapp.groups.test');
+        Route::post('/whatsapp/settings', [WhatsappController::class, 'updateSettings'])->name('whatsapp.settings.update');
+        Route::put('/whatsapp/routes/{id}', [WhatsappController::class, 'updateRoute'])->name('whatsapp.routes.update');
+        Route::post('/whatsapp/routes/{id}/test', [WhatsappController::class, 'testEventRoute'])->name('whatsapp.routes.test');
+    });
 });
 
 // Setting Stockfit
@@ -133,9 +141,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/lab/chemical/search_model_mixing',[labChemicalController::class,'search_model_mixing'])->name('lab.chemical.search_model_mixing');
     Route::get('/lab/chemical/search_model_mixing_act',[labChemicalController::class,'search_model_mixing_act'])->name('lab.chemical.search_model_mixing_act');
     Route::get('/lab/chemical/search_model',[labChemicalController::class,'search_model'])->name('lab.chemical.search_model');
-    Route::get('/save_id_telegram',[labChemicalController::class,'test_connection_telegram']);
-    Route::get('/tesChanel',[labChemicalController::class,'tesChanel']);
-    Route::get('/testKirimPesan/{cell}',[labChemicalController::class,'kirim_pesan']);
 
 
     Route::get('/lab/chemical_waste/',[ChemicalWasteController::class,'index']);

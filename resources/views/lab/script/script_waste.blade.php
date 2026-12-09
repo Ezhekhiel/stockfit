@@ -1,10 +1,7 @@
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"
-    integrity="sha512-+NqPlbbtM1QqiK8ZAo4Yrj2c4lNQoGv8P79DPtKzj++l5jnN39rHA/xsqn8zE9l0uSoxaCdrOgFs6yjyfbBxSg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         $('#btnToggleShowAct').on('click', function(e) {
             e.preventDefault();
 
@@ -47,7 +44,7 @@
         }
     });
 
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         searchChemical();
         var area = $("#select_option").val();
         var date_range = $("#search_date_range").val();

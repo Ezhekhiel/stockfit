@@ -1,4 +1,4 @@
-@extends('layouts.index')
+@extends('layouts.main')
 
 @section('content')
 <br>
@@ -6,10 +6,10 @@
     <div class="row justify-content-center">
         <section class="col-lg-12 connectedSortable">
             <div class="card">
-                <div class="card-header bg-light">
+                <div class="card-header">
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active" id="registrasi-tab" data-toggle="tab" href="#register" role="tab" aria-controls="register" aria-selected="false">REGISTER</a>
+                            <a class="nav-link active" id="registrasi-tab" data-bs-toggle="tab" href="#register" role="tab" aria-controls="register" aria-selected="false">REGISTER</a>
                         </li>
                     </ul>
                 </div>
@@ -68,7 +68,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="modal_title_dc"></h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -102,7 +102,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Update Data Pengawas</h5>
-                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form method="POST" action="#" id="update-pengawas" enctype="multipart/form-data">
@@ -118,7 +118,7 @@
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 <button type="submit" class="btn btn-primary">Save changes</button>
                 </form>
             </div>

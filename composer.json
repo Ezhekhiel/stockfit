@@ -11,8 +11,7 @@
         "laravel/framework": "^12.0",
         "laravel/reverb": "^1.11",
         "laravel/tinker": "^2.10.1",
-        "maatwebsite/excel": "^3.1",
-        "spatie/browsershot": "^5.4"
+        "maatwebsite/excel": "^3.1"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -47,7 +46,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently --names=server,queue,reverb,schedule,vite -c green,yellow,magenta,yellow,blue \"php scripts/serve.php\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan reverb:start\" \"php artisan schedule:work\" \"npm run dev\""
+            "npx concurrently -k --names=server,queue,reverb,schedule,vite -c green,yellow,magenta,cyan,blue \"php artisan dev:serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan reverb:start\" \"php artisan schedule:work\" \"npm run dev\""
         ],
         "test": [
             "@php artisan config:clear --ansi",

@@ -1,4 +1,4 @@
-@extends('layouts.index')
+@extends('layouts.main')
 
 @section('content')
 <br>
@@ -6,7 +6,7 @@
     <div class="row justify-content-center">
         <section class="col-lg-12 connectedSortable">
             <div class="card">
-                <div class="card-header bg-light">
+                <div class="card-header">
                     <div class="text-center">
                         <H1 class="mb-3 fw-bold" style="font-size: 200%">PACEMAKER</H1>
                         <footer class="blockquote-footer">STOCKFIT SETTING LINE</footer>
@@ -15,10 +15,10 @@
                 <div class="card-body">
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
-                          <a class="nav-link active" id="dashboard-tab" data-toggle="tab" href="#nav-dashboard" role="tab" aria-controls="dashboard" aria-selected="true">Dashboard</a>
+                          <a class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" href="#nav-dashboard" role="tab" aria-controls="dashboard" aria-selected="true">Dashboard</a>
                         </li>
                         <li class="nav-item">
-                          <a class="nav-link" id="data-tab" data-toggle="tab" href="#nav-data" role="tab" aria-controls="data" aria-selected="false">Data</a>
+                          <a class="nav-link" id="data-tab" data-bs-toggle="tab" href="#nav-data" role="tab" aria-controls="data" aria-selected="false">Data</a>
                         </li>
                     </ul>
                 </div>
@@ -26,7 +26,7 @@
             <div class="tab-content" id="myTabContent">
                 <div class="card tab-pane fade show active" id="nav-dashboard" role="tabpanel" aria-labelledby="nav-dashboard-tab">
                     <div class="right p-2">
-                        <a class="close" data-toggle="collapse" href="#collapsSearch" role="button" aria-expanded="false" aria-controls="collapseExample">
+                        <a class="close" data-bs-toggle="collapse" href="#collapsSearch" role="button" aria-expanded="false" aria-controls="collapseExample">
                             <i id="showCollaps" aria-hidden="true">Show</i>
                         </a>
                         <div class="collapse" id="collapsSearch">
@@ -193,7 +193,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="modal_title_dc"></h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>

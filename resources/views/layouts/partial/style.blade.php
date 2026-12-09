@@ -24,11 +24,6 @@
         opacity: 1 !important;
     }
 
-    grid: {
-        borderColor: '#ddd',
-            strokeDashArray: 3
-    }
-
     @layer base {
 
         table th,
@@ -125,13 +120,6 @@
 
     .flip-back {
         transform: rotateY(180deg);
-    }
-
-    .alert {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 9999;
     }
 
     /* Dropdown export menu jadi dark */

@@ -8,4 +8,16 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('wa:send-scheduler')->everyMinute();
+// Bersihkan file .tmp sisa export laravel-excel yang lebih dari 24 jam
+Schedule::call(function () {
+    $cacheDir = storage_path('framework/cache/laravel-excel');
+    if (! is_dir($cacheDir)) {
+        return;
+    }
+    $cutoff = now()->subDay()->getTimestamp();
+    foreach (glob($cacheDir . DIRECTORY_SEPARATOR . '*.tmp') ?: [] as $file) {
+        if (is_file($file) && filemtime($file) < $cutoff) {
+            @unlink($file);
+        }
+    }
+})->daily();

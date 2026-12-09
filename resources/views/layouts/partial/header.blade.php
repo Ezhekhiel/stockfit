@@ -1,5 +1,5 @@
 <!--begin::Header-->
-<nav class="app-header navbar navbar-expand bg-body" id="display_header">
+<nav class="app-header navbar navbar-expand bg-transparent" id="display_header">
     <!--begin::Container-->
     <div class="container-fluid">
         <!--begin::Start Navbar Links-->
@@ -9,8 +9,9 @@
                     <i class="bi bi-list"></i>
                 </a>
             </li>
-            <li class="nav-item d-none d-md-block"><a href="#" class="nav-link">Home</a></li>
-            <li class="nav-item d-none d-md-block"><a href="#" class="nav-link">Contact</a></li>
+            <li class="nav-item d-none d-md-block"><a href="{{ route('index') }}" class="nav-link">Home</a></li>
+            <li class="nav-item d-none d-md-block"><a href="{{ url('/output_stf') }}" class="nav-link">Stockfit Line</a></li>
+            <li class="nav-item d-none d-md-block"><a href="{{ url('/lab/chemical') }}" class="nav-link">Lab Chemical</a></li>
         </ul>
         <!--end::Start Navbar Links-->
         <!--begin::End Navbar Links-->
@@ -24,14 +25,6 @@
 
                         <i class="bi bi-box-arrow-in-right me-1"></i>
                         Login
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('register') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
-
-                        <i class="bi bi-person-plus me-1"></i>
-                        Register
                     </a>
                 </li>
 
@@ -106,9 +99,11 @@
                     <i data-lte-icon="minimize" class="bi bi-fullscreen-exit" style="display: none"></i>
                 </a>
             </li>
-            <button id="theme-toggle" class="btn btn-outline-secondary">
-                <i id="theme-icon" class="bi bi-sun"></i>
-            </button>
+            <li class="nav-item d-flex align-items-center ms-2">
+                <button id="theme-toggle" class="btn btn-outline-secondary btn-sm">
+                    <i id="theme-icon" class="bi bi-sun"></i>
+                </button>
+            </li>
 
         </ul>
         <!--end::End Navbar Links-->

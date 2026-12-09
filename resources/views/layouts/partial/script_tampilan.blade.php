@@ -1,7 +1,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
 
 <script>
-    imageMapResize();
+    if (typeof imageMapResize === 'function') {
+        imageMapResize();
+    }
 </script>
 
 <!-- ChartJS -->
@@ -18,15 +20,16 @@
         if (status == true) {
 
             [sidebar, header, breadcrumb].forEach(el => {
+                if (!el) return;
                 el.classList.add("smooth-hide");
                 el.classList.remove("smooth-show");
 
                 setTimeout(() => {
                     el.style.display = "none";
-                }, 150); // kasih 300 biar animasi keliatan
+                }, 150);
             });
 
-            content.classList.add("mt-4");
+            if (content) content.classList.add("mt-4");
 
             btn.setAttribute("onclick", "fullscreen(this, false)");
 
@@ -37,6 +40,7 @@
         } else {
 
             [sidebar, header, breadcrumb].forEach(el => {
+                if (!el) return;
                 el.style.display = "block";
 
                 setTimeout(() => {
@@ -45,7 +49,7 @@
                 }, 10);
             });
 
-            content.classList.remove("mt-4");
+            if (content) content.classList.remove("mt-4");
 
             btn.setAttribute("onclick", "fullscreen(this, true)");
 

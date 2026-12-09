@@ -1,8 +1,5 @@
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"
-    integrity="sha512-+NqPlbbtM1QqiK8ZAo4Yrj2c4lNQoGv8P79DPtKzj++l5jnN39rHA/xsqn8zE9l0uSoxaCdrOgFs6yjyfbBxSg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         $('#btnToggleShowAct').on('click', function(e) {
             e.preventDefault();
 
@@ -22,7 +19,7 @@
 </script>
 <script>
     var arrDatabase = [];
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         refreshDashboard();
         window.Echo.channel('dashboard')
             .listen('.dashboard.updated', function() {

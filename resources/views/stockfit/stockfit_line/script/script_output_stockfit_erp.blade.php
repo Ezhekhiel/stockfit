@@ -1,10 +1,8 @@
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" <script
-    src="{{ asset('js/Chart.js') }}"></script>
 <script>
     var role = {!! json_encode($role) !!};
     var any = {!! json_encode($errors->any()) !!};
     var alert_err = {!! json_encode($errors->first()) !!};
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         if (any != "") {
             alert(alert_err);
         }
