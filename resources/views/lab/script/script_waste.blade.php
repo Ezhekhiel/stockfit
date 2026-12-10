@@ -71,6 +71,26 @@
 
         $('#form-input-modal').on('submit', function(event) {
             event.preventDefault();
+            if (!isLoggedIn) {
+                const loginUrl = "{{ route('login') }}";
+                if (window.Swal) {
+                    window.Swal.fire({
+                        icon: 'warning',
+                        title: 'Login Diperlukan',
+                        text: 'Silakan login terlebih dahulu untuk menyimpan data Waste.',
+                        showCancelButton: true,
+                        confirmButtonText: 'Login Sekarang',
+                        cancelButtonText: 'Batal',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = loginUrl;
+                        }
+                    });
+                } else {
+                    window.location.href = loginUrl;
+                }
+                return;
+            }
             $.ajax({
                 url: "{{ route('lab.chemical.waste') }}",
                 method: "POST",
@@ -147,27 +167,6 @@
 
         });
         $('#inputButton').on('click', function(event) {
-            if (!isLoggedIn) {
-                event.preventDefault();
-                const loginUrl = "{{ route('login') }}";
-                if (window.Swal) {
-                    window.Swal.fire({
-                        icon: 'warning',
-                        title: 'Login Diperlukan',
-                        text: 'Silakan login terlebih dahulu untuk menggunakan fitur Input Waste.',
-                        showCancelButton: true,
-                        confirmButtonText: 'Login Sekarang',
-                        cancelButtonText: 'Batal',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            window.location.href = loginUrl;
-                        }
-                    });
-                } else {
-                    window.location.href = loginUrl;
-                }
-                return;
-            }
             document.getElementById("form-input-modal").reset();
             $('#search_data').val("");
             $('#input_modal').modal('show');

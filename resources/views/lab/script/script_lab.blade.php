@@ -59,6 +59,9 @@
         });
         $('#form-mixing-modal').on('submit', function(event) {
             event.preventDefault();
+            if (!requireChemicalLogin('Simpan Mixing')) {
+                return;
+            }
             $.ajax({
                 url: "{{ route('lab.chemical.mixing') }}",
                 method: "POST",
@@ -83,11 +86,12 @@
             });
         });
         $('#addBarcode').on('click', function(event) {
+            $('#addBarcode_modal').modal('show');
+        });
+        $('#form-print-modal, #form-print-modal-custom').on('submit', function(event) {
             if (!requireChemicalLogin('Print Barcode')) {
                 event.preventDefault();
-                return;
             }
-            $('#addBarcode_modal').modal('show');
         });
         $('#model_search_mixing').on('keyup', function(event) {
             event.preventDefault();
@@ -138,10 +142,6 @@
             main();
         })
         $('#mixingButton').on('click', function(event) {
-            if (!requireChemicalLogin('Mixing')) {
-                event.preventDefault();
-                return;
-            }
             document.getElementById("form-mixing-modal").reset();
             $('#mixing_modal').modal('show');
         })
