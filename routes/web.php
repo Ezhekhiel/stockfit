@@ -3,6 +3,7 @@
 use App\Events\DashboardUpdated;
 use App\Http\Controllers\ChemicalWasteController;
 use App\Http\Controllers\labChemicalController;
+use App\Http\Controllers\MixingDashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\registerPengawasController;
 use App\Http\Controllers\settingTargetController;
@@ -131,6 +132,11 @@ Route::middleware('auth')->group(function () {
     Route::GET('/bpfc/show', [VisualController::class, 'searchImage'])->name('show');
 
 // Chemical
+    Route::get('/lab/chemical/dashboard',[MixingDashboardController::class,'index'])->name('lab.chemical.dashboard');
+    Route::get('/lab/chemical/dashboard/data',[MixingDashboardController::class,'data'])->name('lab.chemical.dashboard.data');
+    Route::get('/lab/chemical/dashboard/trace-lot',[MixingDashboardController::class,'traceLot'])->name('lab.chemical.dashboard.trace_lot');
+    Route::get('/lab/chemical/dashboard/export',[MixingDashboardController::class,'export'])->name('lab.chemical.dashboard.export');
+
     Route::get('/lab/chemical',[labChemicalController::class,'index']);
     Route::get('/lab/chemical/main',[labChemicalController::class,'main'])->name('lab.chemical.main');
     Route::POST('/lab/chemical/update',[labChemicalController::class,'update'])->name('lab.chemical.update');

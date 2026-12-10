@@ -77,13 +77,17 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
+                            <a href="{{ route('lab.chemical.dashboard') }}" class="nav-link">
+                                <i class="nav-icon bi bi-graph-up-arrow"></i>
+                                <p>Dashboard Mixing</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="{{ url('/lab/chemical') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Chemical</p>
                             </a>
                         </li>
-                    </ul>
-                    <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a href="{{ url('/lab/chemical_waste/') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
