@@ -83,6 +83,10 @@
             });
         });
         $('#addBarcode').on('click', function(event) {
+            if (!requireChemicalLogin('Print Barcode')) {
+                event.preventDefault();
+                return;
+            }
             $('#addBarcode_modal').modal('show');
         });
         $('#model_search_mixing').on('keyup', function(event) {
@@ -134,6 +138,10 @@
             main();
         })
         $('#mixingButton').on('click', function(event) {
+            if (!requireChemicalLogin('Mixing')) {
+                event.preventDefault();
+                return;
+            }
             document.getElementById("form-mixing-modal").reset();
             $('#mixing_modal').modal('show');
         })
@@ -518,7 +526,36 @@
 
     }
 
+    const isChemicalLoggedIn = @json(auth()->check());
+    const chemicalLoginUrl = "{{ route('login') }}";
+
+    function requireChemicalLogin(featureName) {
+        if (isChemicalLoggedIn) {
+            return true;
+        }
+        if (window.Swal) {
+            window.Swal.fire({
+                icon: 'warning',
+                title: 'Login Diperlukan',
+                text: `Silakan login terlebih dahulu untuk menggunakan fitur ${featureName}.`,
+                showCancelButton: true,
+                confirmButtonText: 'Login Sekarang',
+                cancelButtonText: 'Batal',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = chemicalLoginUrl;
+                }
+            });
+        } else {
+            window.location.href = chemicalLoginUrl;
+        }
+        return false;
+    }
+
     function openDatabaseChemical() {
+        if (!requireChemicalLogin('Database Chemical')) {
+            return;
+        }
         window.open('chemical/database', '_blank');
     }
 

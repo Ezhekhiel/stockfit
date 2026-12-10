@@ -139,34 +139,36 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/lab/chemical',[labChemicalController::class,'index']);
     Route::get('/lab/chemical/main',[labChemicalController::class,'main'])->name('lab.chemical.main');
-    Route::POST('/lab/chemical/update',[labChemicalController::class,'update'])->name('lab.chemical.update');
-    Route::get('/lab/chemical/update_status',[labChemicalController::class,'update_status'])->name('lab.chemical.update_status');
-    Route::POST('/lab/chemical/print_barcode',[labChemicalController::class,'print_barcode']);
-    Route::POST('/lab/chemical/custome_print_barcode',[labChemicalController::class,'custome_print_barcode']);
-    Route::POST('/lab/chemical/mixing',[labChemicalController::class,'mixing'])->name('lab.chemical.mixing');
+    Route::POST('/lab/chemical/update',[labChemicalController::class,'update'])->name('lab.chemical.update')->middleware('auth');
+    Route::get('/lab/chemical/update_status',[labChemicalController::class,'update_status'])->name('lab.chemical.update_status')->middleware('auth');
+    Route::POST('/lab/chemical/print_barcode',[labChemicalController::class,'print_barcode'])->middleware('auth');
+    Route::POST('/lab/chemical/custome_print_barcode',[labChemicalController::class,'custome_print_barcode'])->middleware('auth');
+    Route::POST('/lab/chemical/mixing',[labChemicalController::class,'mixing'])->name('lab.chemical.mixing')->middleware('auth');
     Route::get('/lab/chemical/search_model_mixing',[labChemicalController::class,'search_model_mixing'])->name('lab.chemical.search_model_mixing');
     Route::get('/lab/chemical/search_model_mixing_act',[labChemicalController::class,'search_model_mixing_act'])->name('lab.chemical.search_model_mixing_act');
     Route::get('/lab/chemical/search_model',[labChemicalController::class,'search_model'])->name('lab.chemical.search_model');
 
 
     Route::get('/lab/chemical_waste/',[ChemicalWasteController::class,'index']);
-    Route::POST('/lab/chemical_waste/',[ChemicalWasteController::class,'store'])->name('lab.chemical.waste');
-    Route::put('/lab/chemical_waste/{id}', [ChemicalWasteController::class, 'update'])->name('lab.chemical.waste.update');
-    Route::delete('/lab/chemical_waste/{id}',[ChemicalWasteController::class,'destroy'])->name('lab.chemical.waste.destroy');
+    Route::POST('/lab/chemical_waste/',[ChemicalWasteController::class,'store'])->name('lab.chemical.waste')->middleware('auth');
+    Route::put('/lab/chemical_waste/{id}', [ChemicalWasteController::class, 'update'])->name('lab.chemical.waste.update')->middleware('auth');
+    Route::delete('/lab/chemical_waste/{id}',[ChemicalWasteController::class,'destroy'])->name('lab.chemical.waste.destroy')->middleware('auth');
 
     Route::get('/lab/chemical_waste/main',[ChemicalWasteController::class,'main'])->name('lab.chemical.waste.main');
     Route::get('/lab/chemical_waste/export',[ChemicalWasteController::class,'export'])->name('lab.chemical.waste.export');
 
 
-    //database chemical
+    //database chemical (wajib login)
+    Route::middleware('auth')->group(function () {
         Route::get('/lab/chemical/database',[labChemicalController::class,'index_database'])->name('lab.chemical.database');
         Route::get('/lab/chemical/database/main',[labChemicalController::class,'main_database'])->name('lab.chemical.database.main');
         Route::get('/lab/chemical/database/get_data_delete',[labChemicalController::class,'get_data_delete'])->name('lab.chemical.database.get_data_delete');
         Route::post('/lab/chemical/database/save',[labChemicalController::class,'save_database'])->name('lab.chemical.database.save');
         Route::get('/lab/chemical/database/getDataByArr',[labChemicalController::class,'getDataByArr'])->name('lab.chemical.database.getDataByArr');
         Route::get('/lab/chemical/database/update',[labChemicalController::class,'update_database'])->name('lab.chemical.database.update');
-        Route::get('/lab/chemical/scan/{id_barcode}',[labChemicalController::class,'scan_id_barcode']);
         Route::get('/lab/chemical/database/deleteDatabase',[labChemicalController::class,'deleteDatabase'])->name('lab.chemical.database.deleteDatabase');
-        Route::POST('/lab/chemical/export',[labChemicalController::class,'export'])->name('lab.chemical.export');
+    });
+    Route::get('/lab/chemical/scan/{id_barcode}',[labChemicalController::class,'scan_id_barcode']);
+    Route::POST('/lab/chemical/export',[labChemicalController::class,'export'])->name('lab.chemical.export');
 
 require __DIR__.'/auth.php';
