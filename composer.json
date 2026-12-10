@@ -46,6 +46,12 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
+            "@php -r \"file_exists('public/hot') && unlink('public/hot');\"",
+            "npm run build",
+            "npx concurrently -k --names=server,queue,reverb,schedule -c green,yellow,magenta,cyan \"php artisan dev:serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan reverb:start\" \"php artisan schedule:work\""
+        ],
+        "dev:hmr": [
+            "Composer\\Config::disableProcessTimeout",
             "npx concurrently -k --names=server,queue,reverb,schedule,vite -c green,yellow,magenta,cyan,blue \"php artisan dev:serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan reverb:start\" \"php artisan schedule:work\" \"npm run dev\""
         ],
         "test": [
